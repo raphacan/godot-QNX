@@ -31,7 +31,7 @@ RUN --mount=type=secret,id=myqnx_user \
     /opt/qsc/qnxsoftwarecenter/qnxsoftwarecenter_clt \
         -syncBaseline com.qnx.qnx800 \
         -myqnx.user="$(cat /run/secrets/myqnx_user)" \
-        -myqnx.****** \
+        -myqnx.password="$(cat /run/secrets/myqnx_password)" \
         -installBaseline com.qnx.qnx800 \
         -destination "${QNX_ROOT}" \
         -cleanInstall; \
