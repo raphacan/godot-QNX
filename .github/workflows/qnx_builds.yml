@@ -24,10 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Editor (target=editor, arch=x86_64)
-            cache-name: qnx-editor-x86_64
+          - name: Editor (target=editor, arch=arm64)
+            cache-name: qnx-editor-arm64
             target: editor
-            scons-flags: arch=x86_64
+            scons-flags: arch=arm64
             artifact: true
 
           - name: Template release (target=template_release, arch=arm64)
@@ -47,6 +47,11 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Install QNX license
+        run: |
+          mkdir -p ~/.qnx/license
+          printf '%s\n' "${{ secrets.QNX_LICENSE }}" > ~/.qnx/license/licenses
 
       - name: Verify QCC toolchain
         run: |
